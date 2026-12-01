@@ -1,8 +1,12 @@
 .venv/
 __pycache__/
 *.pyc
-data/
+data/*
+!data/manifests/
+!data/manifests/**
 runs/
 *.pth
 *.pt
 .ipynb_checkpoints/
+.idea/
+*.iml
