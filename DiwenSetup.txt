@@ -9,9 +9,12 @@ I performed the following steps, no need to replicate them.
 2. Removed broken images with move_broken.py
 3. Split the images with split.py
 After these steps, I got three csv files in data/manifests on 12/02.
+They are images split into train, val, and test.
 
 Split Set Data:
 70% train, 15% val, 15% test, seed 42, 22 classes, 23833 valid images
+
+Feel free to run smoke.py to see the results.
 
 SHA256SUMS
 b55b3b28ff5f59a859dc78621c437cbcedb8df1a6271859bfc209fb690926d6b train.csv
