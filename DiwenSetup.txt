@@ -4,11 +4,11 @@ Interpreter is Python 3.12 venv
 Pytorch version 2.15.0+cu134, running on NVIDIA GeForce RTX 3070
 
 
-I split the images into three csv files in data/manifests on 12/02
-I performed the following steps, no need to redo them.
+I performed the following steps, no need to replicate them.
 1. Removed duplicate images with dedup.py
 2. Removed broken images with move_broken.py
 3. Split the images with split.py
+After these steps, I got three csv files in data/manifests on 12/02.
 
 Split Set Data:
 70% train, 15% val, 15% test, seed 42, 22 classes, 23833 valid images
