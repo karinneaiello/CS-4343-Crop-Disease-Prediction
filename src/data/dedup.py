@@ -17,7 +17,6 @@ ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "data" / "raw"
 DUPES = ROOT / "data" / "dupes"
 REPORT = ROOT / "data" / "dedup_report.csv"
-
 EXTS = {".jpg", ".jpeg", ".png"}
 THRESHOLD = 5
 
@@ -43,7 +42,7 @@ def main() -> None:
         if i and i % 2000 == 0:
             print(i)
 
-    # Print unreadable files
+    # Print unreadable images
     print(f"Unreadable images: {len(failed)}")
     for p in failed:
         print(f"{p.relative_to(ROOT)}")
