@@ -14,6 +14,7 @@ Data: https://data.mendeley.com/datasets/bwh3zbpkpv/1
     - If your CUDA version is not cu134, make a requirements-torch-[YOUR VERSION].txt 
 4. Download the raw images from <https://data.mendeley.com/datasets/bwh3zbpkpv/1> into `data/raw/`. 
 The folder structure can be data/raw/Cashew, data/raw/Cassava, data/raw/Maize, data/raw/Tomato. 
+5. Read DiwenSetup.txt
 
 ## Structure
 - `data/` — Store image data
