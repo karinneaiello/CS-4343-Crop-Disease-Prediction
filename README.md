@@ -1,7 +1,8 @@
 # CS4343 Deep Learning Project
 Team 6, the Stardew Farmers
 
-Members: Diwen Chen, Karinne Aiello, Logan Ranji, Jonah Weber
+Members: Diwen Chen, Karinne Aiello, Logan Ranji
+
 Data: https://data.mendeley.com/datasets/bwh3zbpkpv/1
 
 ## Setup
@@ -21,3 +22,31 @@ The folder structure can be data/raw/Cashew, data/raw/Cassava, data/raw/Maize, d
 - `src/models/` — Store models
 - `src/train.py` — Training script
 - `configs/` — Tweak training configs
+
+```
+├── src/
+│   ├── data			# Stores image data
+│   │   ├── dedup.py		# Removes duplicate images
+│   │   ├── move_broken.py	# Removes broken images
+│   │   ├── split.py		# Splits the images into sets
+│   │   ├── datasets.py		# Loads with CSVs and loaders
+│   │   ├── transforms.py	# Details transformations for data augmentation
+│   ├── models			# Stores models
+│   │   ├── toy_cnn.py		# Defines a simple model
+│   ├── preview_augment.py	# Visualizes what the augmentations look like
+│   └── smoke.py		# Smoke test ensuring pipeline works
+│
+├── data/manifests		# Train/val/test split CSVs
+│   ├── .gitkeep
+│   ├── SHA256SUMS
+│   ├── test.csv
+│   ├── train.csv
+│   └── val.csv
+│
+├── README.md
+├── requirements-torch-cpu.txt
+├── requirements-torch-cu134.txt
+├── requirements.txt
+├── .gitignore
+├── DiwenSetup.txt
+```
