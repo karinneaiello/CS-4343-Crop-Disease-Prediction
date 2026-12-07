@@ -21,7 +21,7 @@ from torch.utils.data import DataLoader, Dataset, WeightedRandomSampler
 
 from models.resnet18 import resnet18
 from models.toy_cnn import ToyCNN
-from data.transforms import get_transforms
+from data.transformsd import get_transforms
 
 ROOT = Path(__file__).resolve().parents[1]
 
