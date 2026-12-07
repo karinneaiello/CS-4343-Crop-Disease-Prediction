@@ -4,7 +4,9 @@ __pycache__/
 data/*
 !data/manifests/
 !data/manifests/**
-runs/
+runs/*
+!runs/terminal/
+!runs/terminal/**
 *.pth
 *.pt
 .ipynb_checkpoints/
