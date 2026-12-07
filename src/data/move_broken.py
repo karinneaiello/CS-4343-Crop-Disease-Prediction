@@ -1,5 +1,4 @@
 
-# Author: Diwen Chen
 # This file moves the unreadable images to the broken folder.
 
 import shutil

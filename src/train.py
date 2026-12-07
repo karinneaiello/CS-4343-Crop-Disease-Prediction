@@ -1,5 +1,4 @@
 
-# Author: Diwen Chen
 # This file is to train the models.
 
 from __future__ import annotations

@@ -1,6 +1,4 @@
 
-# Author: Diwen Chen
-
 # Builds and returns a ResNet-18 model.
 # It trains on one head: class/disease combined.
 

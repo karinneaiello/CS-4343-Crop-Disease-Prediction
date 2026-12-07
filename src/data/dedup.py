@@ -1,6 +1,4 @@
 
-# Author: Diwen Chen
-
 # dedup.py finds and removes nearly identical images in the data.
 # This is to prevent exposing the same image to train set and val set.
 

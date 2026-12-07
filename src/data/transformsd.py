@@ -1,6 +1,4 @@
 
-# Author: Diwen Chen
-
 # This file is to transform raw image into trainable data.
 
 from torchvision import transforms

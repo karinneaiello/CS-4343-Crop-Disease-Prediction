@@ -1,6 +1,4 @@
 
-# Author: Diwen Chen
-
 # This is a smoke test to ensure the pipeline works.
 
 from pathlib import Path

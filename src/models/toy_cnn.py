@@ -1,6 +1,5 @@
 import torch.nn as nn
 
-# Author: Diwen Chen
 # This is a simple CNN model to ensure the pipeline works.
 # Not a real model to train on.
 

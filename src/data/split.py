@@ -1,6 +1,4 @@
 
-# Author: Diwen Chen
-
 # This file splits the images into train, val, and test sets.
 # 70% train, 15% val, 15% test
 
