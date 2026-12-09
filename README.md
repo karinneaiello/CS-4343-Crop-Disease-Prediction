@@ -54,5 +54,5 @@ src/
 ├── requirements-torch-cu134.txt    # Torch requirement when using cuda 134
 ├── requirements.txt                # Other requirements
 ├── .gitignore
-    results.csv                     # Records the results of all notable runs
+    results.csv                     # Records the run results
 ```
