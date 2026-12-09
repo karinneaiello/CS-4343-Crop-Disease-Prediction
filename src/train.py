@@ -20,7 +20,7 @@ from torch.utils.data import DataLoader, Dataset, WeightedRandomSampler
 
 from models.resnet18 import resnet18
 from models.toy_cnn import ToyCNN
-from data.transformsd import get_transforms
+from data.transforms import get_transforms
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -40,6 +40,7 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--out", default=None, help="defaults to runs/<timestamp>_<arch>")
     ap.add_argument("--tag", default="", help="Tag for this run")
     ap.add_argument("--patience", type=int, default=5, help="Patience for early stopping")
+    ap.add_argument("--aug", default=True, help="Augmentation On/off")
     return ap.parse_args()
 
 
@@ -47,7 +48,7 @@ def parse_args() -> argparse.Namespace:
 # Very similar to Smoke class in smoke.py
 class LeafDataset(Dataset):
 
-    def __init__(self, csv: Path, classes: list[str], train: bool, limit: int | None = None):
+    def __init__(self, csv: Path, aug: bool, classes: list[str], train: bool, limit: int | None = None):
         df = pd.read_csv(csv, header=None, names=["path", "label"])
         df = df[df["label"].isin(classes)]
         if limit:
@@ -55,7 +56,7 @@ class LeafDataset(Dataset):
         self.paths = df["path"].tolist()
         idx = {c: i for i, c in enumerate(classes)}
         self.labels = [idx[l] for l in df["label"]]
-        self.t = get_transforms(train)
+        self.t = get_transforms(train, aug)
 
     def __len__(self):
         return len(self.paths)
@@ -194,8 +195,8 @@ def main() -> None:
     (out / "meta.json").write_text(json.dumps(meta, indent=2))
 
     # Get datasets and loaders
-    train_ds = LeafDataset(ROOT / "data/manifests/train.csv", classes, True, args.limit)
-    val_ds = LeafDataset(ROOT / "data/manifests/val.csv", classes, False, args.limit)
+    train_ds = LeafDataset(ROOT / "data/manifests/train.csv", args.aug, classes, True, args.limit)
+    val_ds = LeafDataset(ROOT / "data/manifests/val.csv", False, classes, False, args.limit)
     train_loader = make_loader(train_ds, args, n_classes, True)
     val_loader = make_loader(val_ds, args, n_classes, False)
 
@@ -245,7 +246,7 @@ def main() -> None:
 
     # Test with the best model
     model.load_state_dict(torch.load(out / f"best.pt")["model"])
-    test_ds = LeafDataset(ROOT / "data/manifests/test.csv", classes, False)
+    test_ds = LeafDataset(ROOT / "data/manifests/test.csv", False, classes, False)
     test_loader = make_loader(test_ds, args, n_classes, False)
     _, golds, preds = eval_epoch(model, test_loader, crit, device)
     m = metrics(golds, preds, n_classes)
