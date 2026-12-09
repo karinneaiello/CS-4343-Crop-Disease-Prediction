@@ -3,16 +3,18 @@
 from pathlib import Path
 import torch
 from torchvision.utils import make_grid, save_image
-from data.datasets import ManifestDataset, load_classes
 from data.transforms import get_transforms, MEAN, STD
+from train import LeafDataset
+import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     torch.manual_seed(0)
-    classes = load_classes()
-    plain = ManifestDataset("train", get_transforms(True, False), classes)
-    aug = ManifestDataset("train", get_transforms(True, True), classes)
+    tr_df = pd.read_csv(ROOT / "data/manifests/train.csv", header=None, names=["path", "label"])
+    classes = sorted(tr_df["label"].unique())
+    plain = LeafDataset(ROOT / "data/manifests/train.csv", False, classes, True)
+    aug = LeafDataset(ROOT / "data/manifests/train.csv", True, classes, True)
     mean = torch.tensor(MEAN).view(3, 1, 1)
     std = torch.tensor(STD).view(3, 1, 1)
     rows = []
