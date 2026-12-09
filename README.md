@@ -1,4 +1,4 @@
-# CS4343 Deep Learning Project
+# CS4343 Deep Learning Final Project
 Team 6, the Stardew Farmers
 
 Members: Diwen Chen, Karinne Aiello, Logan Ranji
