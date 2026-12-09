@@ -20,8 +20,7 @@ from torch.utils.data import DataLoader, Dataset, WeightedRandomSampler
 
 from models.resnet18 import resnet18
 from models.toy_cnn import ToyCNN
-from data.transformsd import get_transforms
-
+from data.transforms import get_transforms
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -31,8 +30,8 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--arch", choices=["resnet18", "toy"], default="resnet18", help="Model Architecture")
     ap.add_argument("--scratch", action="store_true", help="Random Init, no ImageNet pretrained weights")
     ap.add_argument("--epochs", type=int, default=20, help="Number of epochs")
-    ap.add_argument("--batch_size", type=int, default=64, help="Batch Size")
-    ap.add_argument("--lr", type=float, default=0.0003, help="Learning Rate")
+    ap.add_argument("--batch_size", type=int, default=128, help="Batch Size")
+    ap.add_argument("--lr", type=float, default=0.0001, help="Learning Rate")
     ap.add_argument("--weight_decay", type=float, default=0.0001, help="Weight Decay")
     ap.add_argument("--limit", type=int, default=None, help="Limit the number of images per class")
     ap.add_argument("--workers", type=int, default=4, help="Number of workers")
@@ -55,7 +54,7 @@ class LeafDataset(Dataset):
         self.paths = df["path"].tolist()
         idx = {c: i for i, c in enumerate(classes)}
         self.labels = [idx[l] for l in df["label"]]
-        self.t = get_transforms(train)
+        self.t = get_transforms(train, augment=train)
 
     def __len__(self):
         return len(self.paths)
